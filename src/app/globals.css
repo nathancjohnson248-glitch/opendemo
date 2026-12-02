@@ -1067,3 +1067,9 @@ body {
   .dh-features-grid article { padding: 20px; }
   .dh-features-head h2 { font-size: 32px; }
 }
+
+/* mobile lag kill: turbulence filter is the expensive part */
+@media (max-width: 820px) {
+  .dh-wave-art { height: 420px; }
+  .dh-wave-tide { animation: none; }
+}
