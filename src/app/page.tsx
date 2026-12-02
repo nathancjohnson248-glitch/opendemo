@@ -81,7 +81,7 @@ export default function Home() {
             </div>
             <p>
               Build click-through interactive demos with hotspots, chapters and
-              branching. Embed them anywhere. Free and self-hosted forever — or
+              branching. Embed them anywhere. Free and self-hosted forever, or
               let us run it for you.
             </p>
           </div>
@@ -247,12 +247,39 @@ export default function Home() {
 
       <footer className="dh-footer">
         <div className="wrap">
-          <span>opendemo — open source, MIT licensed</span>
-          <div className="links">
-            <a href="https://github.com/nathancjohnson248-glitch/opendemo">GitHub</a>
-            <a href="#pricing">Cloud</a>
-            <a href="#features">Features</a>
+          <div className="fcol">
+            <a href="/" className="fbrand">
+              <span className="dh-grid-mark">od</span>
+              opendemo
+            </a>
+            <p>The open-source interactive demo platform. Hotspots, chapters, branching, embeds. MIT licensed, self-hosted forever.</p>
+            <div className="socials">
+              <a href="https://x.com/nqlanixx" target="_blank" rel="noopener noreferrer" aria-label="X">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="https://github.com/nathancjohnson248-glitch/opendemo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8 8 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82a7.42 7.42 0 0 0-4 0c-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.07 1.87 3.75 3.65 3.95-.36.31-.68.92-.68 1.85-.01 1.34-.01 2.42-.01 2.75 0 .21-.15.46-.55.38A8 8 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+              </a>
+            </div>
           </div>
+          <div className="flinks">
+            <div>
+              <b>Product</b>
+              <a href="#features">Features</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#pricing">Cloud waitlist</a>
+            </div>
+            <div>
+              <b>Open source</b>
+              <a href="https://github.com/nathancjohnson248-glitch/opendemo">GitHub repo</a>
+              <a href="https://github.com/nathancjohnson248-glitch/opendemo/blob/main/LICENSE">MIT license</a>
+              <a href="https://github.com/nathancjohnson248-glitch/opendemo/stargazers">Star the project</a>
+            </div>
+          </div>
+        </div>
+        <div className="wrap base">
+          <span>opendemo is open source, MIT licensed</span>
+          <span>Self-hosted forever. Cloud soon.</span>
         </div>
       </footer>
     </main>
