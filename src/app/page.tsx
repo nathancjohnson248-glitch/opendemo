@@ -74,11 +74,10 @@ export default function Home() {
               <span className="dh-grid-tag">Open-source alternative to Arcade, Supademo and Navattic</span>
               <h1>Your product, demoed like it deserves.</h1>
               <div className="dh-grid-actions">
-                <a className="dh-grid-button" href="https://github.com/nathancjohnson248-glitch/opendemo">
-                  Self-host free <Arrow />
-                </a>
-                <a className="dh-grid-ghost" href="#pricing">Cloud waitlist</a>
                 <StarCount light />
+                <a className="dh-grid-button" href="https://app.opendemo.site/signin">
+                  Get started <Arrow />
+                </a>
               </div>
             </div>
             <p>
