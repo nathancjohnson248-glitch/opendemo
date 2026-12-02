@@ -1,200 +1,257 @@
 import { StarCount } from "@/components/marketing/star-count";
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
-import { DemoMock } from "@/components/marketing/demo-mock";
+
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9 18 6-6-6-6" />
+  </svg>
+);
 
 const features = [
   {
     title: "Hotspots that guide",
-    body: "Pulsing, click-to-advance hotspots walk visitors through your product like your best rep would.",
+    text: "Pulsing, click-to-advance hotspots walk viewers through the product step by step.",
+    icon: <svg viewBox="0 0 24 24" fill="none" aria-hidden><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.6"/></svg>,
   },
   {
     title: "Chapters and branching",
-    body: "Let viewers jump to what they care about. Different paths for different buyers, one demo.",
+    text: "Viewers jump to what they care about. Different paths for different buyers, one demo.",
+    icon: <svg viewBox="0 0 24 24" fill="none" aria-hidden><path d="M15.7285 3.88396C17.1629 2.44407 19.2609 2.41383 20.4224 3.57981C21.586 4.74798 21.5547 6.85922 20.1194 8.30009L17.6956 10.7333C17.4033 11.0268 17.4042 11.5017 17.6976 11.794C17.9911 12.0863 18.466 12.0854 18.7583 11.7919L21.1821 9.35869C23.0934 7.43998 23.3334 4.37665 21.4851 2.5212C19.6346 0.663551 16.5781 0.905664 14.6658 2.82536L9.81817 7.69182C7.90688 9.61053 7.66692 12.6739 9.51519 14.5293C9.80751 14.8228 10.2824 14.8237 10.5758 14.5314C10.8693 14.2391 10.8702 13.7642 10.5779 13.4707C9.41425 12.3026 9.44559 10.1913 10.8809 8.75042L15.7285 3.88396Z" fill="currentColor"/></svg>,
   },
   {
     title: "Blur anything private",
-    body: "Mask emails, names and numbers in one click. Your real product, zero leaked data.",
+    text: "Mask emails, names and numbers in one click. Real product, zero leaked data.",
+    icon: <svg viewBox="0 0 24 24" fill="none" aria-hidden><path fillRule="evenodd" clipRule="evenodd" d="M21.7883 21.7883C22.0706 21.506 22.0706 21.0483 21.7883 20.7659L18.1224 17.1002C19.4884 15.5007 20.3133 13.425 20.3133 11.1566C20.3133 6.09956 16.2137 2 11.1566 2C6.09956 2 2 6.09956 2 11.1566C2 16.2137 6.09956 20.3133 11.1566 20.3133C13.4249 20.3133 15.5006 19.4885 17.1 18.1225L20.7659 21.7883C21.0483 22.0706 21.506 22.0706 21.7883 21.7883Z" fill="currentColor"/></svg>,
   },
   {
     title: "Embed anywhere",
-    body: "One script tag or iframe. Works on any landing page, docs site or Notion page.",
+    text: "One script tag or iframe. Works on any landing page, docs site or Notion page.",
+    icon: <svg viewBox="0 0 24 24" fill="none" aria-hidden><path d="M8.35179 20.2418C9.19288 21.311 10.5142 22 12 22C13.4858 22 14.8071 21.311 15.6482 20.2418C13.2264 20.57 10.7736 20.57 8.35179 20.2418Z" fill="currentColor"/><path d="M18.7491 9V9.7041C18.7491 10.5491 18.9903 11.3752 19.4422 12.0782L20.5496 13.8012C21.5612 15.3749 20.789 17.5139 19.0296 18.0116C14.4273 19.3134 9.57274 19.3134 4.97036 18.0116C3.21105 17.5139 2.43882 15.3749 3.45036 13.8012L4.5578 12.0782C5.00972 11.3752 5.25087 10.5491 5.25087 9.7041V9C5.25087 5.13401 8.27256 2 12 2C15.7274 2 18.7491 5.13401 18.7491 9Z" fill="currentColor"/></svg>,
   },
   {
     title: "Analytics and leads",
-    body: "See who watched, where they dropped off, and capture emails at the perfect moment.",
+    text: "See who watched, where they dropped off, capture emails at the right moment.",
+    icon: <svg viewBox="0 0 24 24" fill="none" aria-hidden><path fillRule="evenodd" clipRule="evenodd" d="M0.25 12C0.25 5.51065 5.51065 0.25 12 0.25C18.4893 0.25 23.75 5.51065 23.75 12C23.75 18.4893 18.4893 23.75 12 23.75C5.51065 23.75 0.25 18.4893 0.25 12ZM12.75 6C12.75 5.58579 12.4142 5.25 12 5.25C11.5858 5.25 11.25 5.58579 11.25 6V12C11.25 12.2586 11.3832 12.4989 11.6025 12.636L15.6025 15.136C15.9538 15.3555 16.4165 15.2488 16.636 14.8975C16.8555 14.5462 16.7488 14.0835 16.3975 13.864L12.75 11.5843V6Z" fill="currentColor"/></svg>,
   },
   {
     title: "Self-hosted forever",
-    body: "The full editor and player, MIT-licensed. Your data, your infra, zero cost, forever.",
+    text: "The full editor and player, MIT-licensed. Your data, your infra, zero cost.",
+    icon: <svg viewBox="0 0 24 24" fill="none" aria-hidden><path fillRule="evenodd" clipRule="evenodd" d="M2.06935 5.25839C2 5.62595 2 6.06722 2 6.94975V14C2 17.7712 2 19.6569 3.17157 20.8284C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.8284C22 19.6569 22 17.7712 22 14V11.7979C22 9.16554 22 7.84935 21.2305 6.99383C20.1506 6 18.8345 6 16.2021 6H15.8284C14.6747 6 14.0979 6 13.5604 5.84678C12.2237 5.22367 11.8158 4.81578 11 4L10.4497 3.44975C9.27652 2.40704 8.51665 2.09229 7.71557 2.01738C7.52976 2 7.33642 2 6.94975 2C5.62595 2 5.25839 2.06935 3.64031 2.37464 2.37464 3.64031 2.06935 5.25839Z" fill="currentColor"/></svg>,
   },
 ];
 
+const bars = [35, 55, 42, 70, 62, 88, 74, 95, 60, 80, 68, 90];
+
 export default function Home() {
   return (
-    <main className="relative overflow-x-clip">
+    <main>
       <ScrollReveal />
 
-      {/* nav */}
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 text-sm font-bold">
-            od
-          </div>
-          <span className="text-lg font-semibold tracking-tight">opendemo</span>
-        </div>
-        <nav className="hidden items-center gap-7 text-sm text-white/60 md:flex">
-          <a href="#features" className="transition hover:text-white">Features</a>
-          <a href="#how" className="transition hover:text-white">How it works</a>
-          <a href="#pricing" className="transition hover:text-white">Pricing</a>
-        </nav>
-        <StarCount />
-      </header>
-
-      {/* hero */}
-      <section className="relative px-6 pb-24 pt-14 md:pt-20">
-        <div className="hero-grid" />
-        <div className="hero-glow" />
-        <div className="relative mx-auto max-w-4xl text-center">
-          <div className="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-xs font-medium text-indigo-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-            The open-source alternative to Arcade, Supademo and Navattic
-          </div>
-          <h1 className="reveal text-balance text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-            Your product, demoed{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
-              like it deserves
+      {/* ============ hero-grid ============ */}
+      <section className="dh-grid">
+        <div className="dh-grid-inner">
+          <header className="dh-grid-nav">
+            <a href="/" className="dh-grid-brand">
+              <span className="dh-grid-mark">od</span>
+              opendemo
+            </a>
+            <nav>
+              <a href="#features">Features</a>
+              <a href="#pricing">Pricing</a>
+              <a href="https://github.com/nathancjohnson248-glitch/opendemo">GitHub</a>
+            </nav>
+            <span className="dh-grid-signin" style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <StarCount dark />
+              <a className="dh-grid-button dh-grid-button--small" href="https://github.com/nathancjohnson248-glitch/opendemo">
+                Self-host free <Arrow />
+              </a>
             </span>
-          </h1>
-          <p className="reveal mx-auto mt-6 max-w-2xl text-pretty text-lg text-white/60 md:text-xl">
-            Build click-through interactive demos with hotspots, chapters and branching.
-            Embed them anywhere. Free and self-hosted forever — or zero-friction cloud.
-          </p>
-          <div className="reveal mt-9 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="https://github.com/nathancjohnson248-glitch/opendemo"
-              className="cta-primary rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition hover:scale-[1.03]"
-            >
-              Self-host free →
-            </a>
-            <a
-              href="#pricing"
-              className="rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white/85 transition hover:border-white/40 hover:text-white"
-            >
-              Join cloud waitlist
-            </a>
+          </header>
+
+          <div className="dh-grid-hero">
+            <div>
+              <span className="dh-grid-tag">Open-source alternative to Arcade, Supademo and Navattic</span>
+              <h1>Your product, demoed like it deserves.</h1>
+              <div className="dh-grid-actions">
+                <a className="dh-grid-button" href="https://github.com/nathancjohnson248-glitch/opendemo">
+                  Self-host free <Arrow />
+                </a>
+                <a className="dh-grid-ghost" href="#pricing">Cloud waitlist</a>
+              </div>
+            </div>
+            <p>
+              Build click-through interactive demos with hotspots, chapters and
+              branching. Embed them anywhere. Free and self-hosted forever — or
+              let us run it for you.
+            </p>
           </div>
-          <div className="reveal mt-16">
-            <DemoMock />
+
+          <div className="dh-grid-stage">
+            <div className="dh-grid-window">
+              <div className="dh-grid-screen">
+                <div className="dh-grid-bar">
+                  <span><i /><i /><i /></span>
+                  <b>demo.yoursaas.com</b>
+                </div>
+                <div className="dh-screen-body">
+                  <div className="dh-screen-side">
+                    <div className="logo-line" />
+                    <div className="nav-item">Overview</div>
+                    <div className="nav-item active">Analytics</div>
+                    <div className="nav-item">Customers</div>
+                    <div className="nav-item">Reports</div>
+                  </div>
+                  <div className="dh-screen-main">
+                    <div className="dh-screen-title" />
+                    <div className="dh-screen-cards">
+                      {[0, 1, 2].map((i) => (
+                        <div key={i} className="dh-screen-card">
+                          <div className="k" />
+                          <div className="v" />
+                        </div>
+                      ))}
+                    </div>
+                    <div className="dh-screen-chart">
+                      <div className="bars">
+                        {bars.map((h, i) => (
+                          <i key={i} style={{ height: `${h}%` }} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <button className="dh-hotspot" style={{ left: "44%", top: "34%" }} aria-label="hotspot" />
+                  <button className="dh-hotspot" style={{ right: "12%", top: "18%", animationDelay: "0.8s" }} aria-label="hotspot" />
+                  <div className="dh-cursor">
+                    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.2L9 19z" /></svg>
+                  </div>
+                </div>
+                <div className="dh-screen-steps">
+                  <span>Step 2 of 6 · See analytics</span>
+                  <span className="next">Next →</span>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <figure className="dh-grid-quote">
+            <figcaption>why open source</figcaption>
+            <blockquote>
+              “Arcade charges $40 a month for a screenshot player. opendemo is the
+              same product, MIT-licensed, running on your own box in five minutes.”
+            </blockquote>
+            <p>The pitch, in one sentence.</p>
+          </figure>
         </div>
       </section>
 
-      {/* how it works */}
-      <section id="how" className="mx-auto max-w-6xl px-6 py-24">
-        <h2 className="reveal text-center text-3xl font-bold tracking-tight md:text-4xl">
-          Capture. Annotate. Ship.
-        </h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {[
-            { n: "01", t: "Capture your flow", b: "Screenshot or record any flow in your product. Drop the frames straight into the editor." },
-            { n: "02", t: "Add the story", b: "Place hotspots, write callouts, split into chapters, branch paths for different viewers." },
-            { n: "03", t: "Publish and embed", b: "Get a permanent link and an embed snippet. Your demo lives on your landing page in minutes." },
-          ].map((s) => (
-            <div key={s.n} className="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7">
-              <div className="font-mono text-sm text-indigo-400">{s.n}</div>
-              <h3 className="mt-3 text-xl font-semibold">{s.t}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-white/55">{s.b}</p>
-            </div>
+      {/* ============ feature-grid ============ */}
+      <section className="dh-features" id="features">
+        <div className="dh-features-head reveal">
+          <h2>Everything a great demo needs</h2>
+          <p>Six things the incumbents charge monthly for. Free here, forever.</p>
+        </div>
+        <div className="dh-features-grid">
+          {features.map((feature) => (
+            <article key={feature.title} className="reveal">
+              <i>{feature.icon}</i>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* features */}
-      <section id="features" className="mx-auto max-w-6xl px-6 py-24">
-        <h2 className="reveal text-center text-3xl font-bold tracking-tight md:text-4xl">
-          Everything the paid tools charge $40/mo for
-        </h2>
-        <p className="reveal mx-auto mt-4 max-w-xl text-center text-white/55">
-          Except the code is yours. MIT licensed, self-hostable, no strings.
-        </p>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <div
-              key={f.title}
-              className="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-indigo-400/30 hover:bg-white/[0.05]"
-            >
-              <h3 className="text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/55">{f.body}</p>
+      {/* ============ pricing ============ */}
+      <section className="dh-pricing" id="pricing">
+        <header className="dh-pricing-head reveal">
+          <h2>Free forever, or let us run it</h2>
+          <p>The code is yours either way. Cloud is pure convenience.</p>
+        </header>
+        <div className="dh-pricing-plans">
+          <article className="reveal">
+            <div className="dh-pricing-art dh-pricing-art--dots" aria-hidden="true" />
+            <div className="dh-pricing-body">
+              <div className="dh-pricing-title">
+                <h3>Self-hosted</h3>
+                <p className="dh-pricing-price"><b>$0</b> forever</p>
+              </div>
+              <p>The whole product, on your infra.</p>
+              <ul>
+                <li>Full editor and player</li>
+                <li>Unlimited demos, hotspots, chapters</li>
+                <li>Publish and embed anywhere</li>
+                <li>MIT license, your data stays yours</li>
+              </ul>
+              <a className="dh-pricing-cta" href="https://github.com/nathancjohnson248-glitch/opendemo">Clone the repo</a>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* pricing */}
-      <section id="pricing" className="mx-auto max-w-5xl px-6 py-24">
-        <h2 className="reveal text-center text-3xl font-bold tracking-tight md:text-4xl">
-          Free forever, or let us run it
-        </h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <div className="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-8">
-            <h3 className="text-xl font-semibold">Self-hosted</h3>
-            <div className="mt-2 text-4xl font-bold">$0</div>
-            <ul className="mt-6 space-y-2.5 text-sm text-white/60">
-              <li>✓ Full editor and player</li>
-              <li>✓ Unlimited demos, hotspots, chapters</li>
-              <li>✓ Publish and embed anywhere</li>
-              <li>✓ MIT license, your data stays yours</li>
-            </ul>
-            <a
-              href="https://github.com/nathancjohnson248-glitch/opendemo"
-              className="mt-8 block rounded-full border border-white/25 py-3 text-center text-sm font-semibold transition hover:border-white/50"
-            >
-              Clone the repo
-            </a>
-          </div>
-          <div className="reveal relative rounded-2xl border border-indigo-400/40 bg-gradient-to-b from-indigo-500/15 to-transparent p-8">
-            <div className="absolute -top-3 left-6 rounded-full bg-indigo-500 px-3 py-1 text-xs font-semibold">
-              launching soon
+          </article>
+          <article className="reveal">
+            <div className="dh-pricing-art dh-pricing-art--grid" aria-hidden="true" />
+            <span className="dh-pricing-flag">Soon</span>
+            <div className="dh-pricing-body">
+              <div className="dh-pricing-title">
+                <h3>Cloud</h3>
+                <p className="dh-pricing-price"><b>$12</b> a month</p>
+              </div>
+              <p>Sign up, hit record, never touch Docker.</p>
+              <ul>
+                <li>Everything in self-hosted, zero infra</li>
+                <li>Permanent links and one-line embeds</li>
+                <li>Viewer analytics and drop-off funnels</li>
+                <li>Lead capture forms inside demos</li>
+                <li>Custom domains, no branding</li>
+              </ul>
+              <a className="dh-pricing-cta dh-pricing-primary" href="https://github.com/nathancjohnson248-glitch/opendemo">Star to follow the launch</a>
             </div>
-            <h3 className="text-xl font-semibold">Cloud</h3>
-            <div className="mt-2 text-4xl font-bold">$12<span className="text-lg text-white/50">/mo</span></div>
-            <ul className="mt-6 space-y-2.5 text-sm text-white/60">
-              <li>✓ Everything in self-hosted, zero infra</li>
-              <li>✓ Permanent links and one-line embeds</li>
-              <li>✓ Viewer analytics and drop-off funnels</li>
-              <li>✓ Lead capture forms inside demos</li>
-              <li>✓ Custom domains and removal of branding</li>
-            </ul>
-            <a
-              href="https://github.com/nathancjohnson248-glitch/opendemo"
-              className="cta-primary mt-8 block rounded-full bg-white py-3 text-center text-sm font-semibold text-black transition hover:scale-[1.02]"
-            >
-              Star to follow the launch
+          </article>
+        </div>
+      </section>
+
+      {/* ============ dither wave closer ============ */}
+      <section className="dh-wave">
+        <svg className="dh-wave-art" viewBox="0 0 1280 620" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="dhw-sea" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+              <stop className="dh-wave-deep" offset="0" /><stop className="dh-wave-mid" offset=".55" /><stop className="dh-wave-pale" offset="1" />
+            </linearGradient>
+            <pattern id="dhw-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="3.5" cy="3.5" r="1.1" fill="#fff" />
+            </pattern>
+            <filter id="dhw-dither" x="-10%" y="-20%" width="120%" height="160%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
+              <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.6 0.6 0.6 0 0" result="noiseA" />
+              <feComposite in="SourceGraphic" in2="noiseA" operator="in" />
+            </filter>
+            <filter id="dhw-soft" x="-10%" y="-20%" width="120%" height="160%">
+              <feGaussianBlur stdDeviation="14" />
+            </filter>
+            <mask id="dhw-grid" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="520"><rect width="1280" height="520" fill="url(#dhw-dots)" /></mask>
+            <mask id="dhw-sea-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="520" style={{ maskType: "alpha" }}><g mask="url(#dhw-grid)"><path filter="url(#dhw-dither)" fill="#fff" d="M-200 -60H1480V250C1380 215 1150 200 1040 250C960 290 940 330 860 350C700 395 560 400 420 360C280 320 120 300 -200 340Z" /></g></mask>
+            <mask id="dhw-foam-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="520" style={{ maskType: "alpha" }}><g mask="url(#dhw-grid)"><path filter="url(#dhw-dither)" fill="#fff" d="M-200 -60H1480V282C1380 247 1150 232 1040 282C960 322 940 362 860 382C700 427 560 432 420 392C280 352 120 332 -200 372Z" /></g></mask>
+          </defs>
+          <rect className="dh-wave-foam dh-wave-tide dh-wave-tide--slow" width="1280" height="520" mask="url(#dhw-foam-mask)" />
+          <rect className="dh-wave-tide" width="1280" height="520" fill="url(#dhw-sea)" mask="url(#dhw-sea-mask)" />
+          <path className="dh-wave-tide" filter="url(#dhw-soft)" fill="url(#dhw-sea)" d="M-200 -60H1480V140C1380 105 1150 90 1040 140C960 180 940 220 860 240C700 285 560 290 420 250C280 210 120 190 -200 230Z" />
+        </svg>
+        <div className="dh-wave-content">
+          <h1>Stop renting a screenshot player.</h1>
+          <p>Star the repo, self-host today, watch the cloud launch unfold.</p>
+          <div className="row">
+            <a className="dh-dbutton" href="https://github.com/nathancjohnson248-glitch/opendemo">
+              Self-host free <Arrow />
             </a>
+            <StarCount dark />
           </div>
         </div>
       </section>
 
-      {/* closing */}
-      <section className="relative px-6 py-28 text-center">
-        <div className="hero-glow" />
-        <h2 className="reveal relative text-3xl font-bold tracking-tight md:text-5xl">
-          Stop paying $40/mo for a screenshot player.
-        </h2>
-        <p className="reveal relative mx-auto mt-4 max-w-lg text-white/55">
-          Star the repo, self-host today, and watch the cloud launch unfold.
-        </p>
-        <div className="reveal relative mt-8 flex justify-center">
-          <StarCount />
-        </div>
-      </section>
-
-      <footer className="border-t border-white/10 px-6 py-10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-white/40">
+      <footer className="dh-footer">
+        <div className="wrap">
           <span>opendemo — open source, MIT licensed</span>
-          <div className="flex gap-6">
-            <a href="https://github.com/nathancjohnson248-glitch/opendemo" className="transition hover:text-white">GitHub</a>
-            <a href="#pricing" className="transition hover:text-white">Cloud</a>
+          <div className="links">
+            <a href="https://github.com/nathancjohnson248-glitch/opendemo">GitHub</a>
+            <a href="#pricing">Cloud</a>
+            <a href="#features">Features</a>
           </div>
         </div>
       </footer>
