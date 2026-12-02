@@ -78,6 +78,7 @@ export default function Home() {
                   Self-host free <Arrow />
                 </a>
                 <a className="dh-grid-ghost" href="#pricing">Cloud waitlist</a>
+                <StarCount light />
               </div>
             </div>
             <p>
