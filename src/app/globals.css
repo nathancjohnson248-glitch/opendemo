@@ -357,6 +357,7 @@ body {
   .dh-grid-inner::before, .dh-grid-inner::after { display: none; }
   .dh-grid-nav { height: 64px; gap: 16px; }
   .dh-grid-nav nav { display: none; }
+  .dh-grid-nav .dh-grid-button { display: none; }
   .dh-grid-hero { flex-direction: column; gap: 20px; padding: 40px 0 28px; }
   .dh-grid h1 { font-size: 36px; line-height: 38px; }
   .dh-grid-actions { flex-wrap: wrap; margin-top: 24px; }
@@ -814,3 +815,31 @@ body {
 .dh-signin-brand { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-weight: 600; letter-spacing: -0.02em; color: #171717; text-decoration: none; }
 .dh-signin-foot { color: #5c5c5c; font-size: 13px; padding-bottom: 40px; }
 .dh-signin-foot a { color: #2563ff; }
+
+/* otp code boxes (designs.here code card) */
+.dh-codeboxes { display: flex; gap: 8px; margin: 16px 0 14px; }
+.dh-codeboxes input {
+  width: 40px;
+  height: 48px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  border: 0;
+  border-radius: 7px;
+  background: #ededeb;
+  color: #171717;
+  outline: none;
+  transition: box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1), background 200ms ease;
+}
+.dh-codeboxes input:focus-visible { box-shadow: 0 0 0 2px #8a8a8a; }
+.dh-codeboxes input:not(:placeholder-shown) { background: #fff; box-shadow: 0 0 0 1px #d6d6d2; }
+@keyframes dh-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.dh-codeboxes--wrong input { animation: dh-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+.dh-linklike { background: none; border: 0; padding: 0; color: #2563ff; font: inherit; cursor: pointer; }
+@media (pointer: coarse) { .dh-codeboxes input { height: 52px; font-size: 20px; } }

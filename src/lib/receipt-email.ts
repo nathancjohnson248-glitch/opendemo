@@ -41,9 +41,11 @@ export function receiptEmail(opts: {
     </tr>`;
 
   return `<!doctype html>
-<html><body style="margin:0;background:#f4f4f2;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+<html><head><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>
+<body style="margin:0;background:#f4f4f2;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;" bgcolor="#f4f4f2">
   <div style="max-width:480px;margin:40px auto;padding:0 16px;">
-    <div style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(23,23,23,0.06),0 2px 6px rgba(23,23,23,0.06);">
+    <table width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(23,23,23,0.06),0 2px 6px rgba(23,23,23,0.06);">
+    <tr><td>
       <div style="background:linear-gradient(180deg,#2f66f0,#2563ff);padding:30px 24px 0;text-align:center;">
         <div style="font-size:19px;font-weight:650;color:#ffffff;letter-spacing:-0.02em;">opendemo</div>
         <div style="margin-top:20px;font-size:46px;font-weight:650;color:#ffffff;letter-spacing:-0.025em;line-height:1;">${opts.amount}</div>
@@ -60,7 +62,8 @@ export function receiptEmail(opts: {
       <div style="padding:16px 26px 26px;">
         <a href="https://opendemo.site/signin" style="display:block;text-align:center;background:#f4f4f2;color:#171717;text-decoration:none;padding:13px;border-radius:9px;font-size:14px;font-weight:500;">Activate your key</a>
       </div>
-    </div>
+    </td></tr>
+    </table>
     <p style="text-align:center;color:#8a8a8a;font-size:12px;margin-top:22px;">Questions? Reply to this email and a person will answer.</p>
   </div>
 </body></html>`;
