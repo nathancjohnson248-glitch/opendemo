@@ -26,7 +26,7 @@ export function StarCount({ dark, light }: { dark?: boolean; light?: boolean }) 
       </svg>
       <span>Star on GitHub</span>
       <i />
-      <b>{stars === null ? "—" : stars.toLocaleString()}</b>
+      <b>{stars === null ? 0 : stars.toLocaleString()}</b>
     </a>
   );
 }
