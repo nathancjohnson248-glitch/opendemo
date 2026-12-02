@@ -2,39 +2,52 @@
 
 import { useRef, useState } from "react";
 
+const Lock = () => (
+  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+    <rect x="4" y="10" width="16" height="11" rx="2" />
+    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+  </svg>
+);
+
 export function SignInForm() {
   const [sentTo, setSentTo] = useState("");
   const [checking, setChecking] = useState(false);
+  const [sending, setSending] = useState(false);
   const [wrong, setWrong] = useState(false);
-  const boxes = useRef<(HTMLInputElement | null)[]>([]);
-
   const [sendError, setSendError] = useState("");
+  const boxes = useRef<(HTMLInputElement | null)[]>([]);
 
   async function send(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const email = (
       event.currentTarget.elements.namedItem("email") as HTMLInputElement
     ).value.trim();
-    const res = await fetch("/api/otp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
-    if (res.ok) setSentTo(email);
-    else setSendError("Could not send the code. Try again.");
+    setSending(true);
+    setSendError("");
+    try {
+      const res = await fetch("/api/otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (res.ok) setSentTo(email);
+      else setSendError("Could not send the code. Try again.");
+    } catch {
+      setSendError("Could not send the code. Try again.");
+    }
+    setSending(false);
   }
 
   function onDigit(i: number, e: React.ChangeEvent<HTMLInputElement>) {
     const v = e.target.value.replace(/\D/g, "");
     if (v.length > 1) {
-      // paste fills every box
       const digits = v.slice(0, 6).split("");
       digits.forEach((d, j) => {
         const box = boxes.current[i + j];
         if (box) box.value = d;
       });
-      const next = boxes.current[Math.min(i + digits.length, 5)];
-      next?.focus();
+      boxes.current[Math.min(i + digits.length, 5)]?.focus();
+      if (digits.length === 6) setTimeout(check, 50);
       return;
     }
     e.target.value = v;
@@ -71,10 +84,13 @@ export function SignInForm() {
 
   if (sentTo) {
     return (
-      <div className="dh-signcard-body">
-        <h2>Check your email</h2>
-        <p>We sent a six-digit code to {sentTo}.</p>
-        <div className={`dh-codeboxes${wrong ? " dh-codeboxes--wrong" : ""}`}>
+      <div className="od-form">
+        <h1>Check your email</h1>
+        <p className="od-form-sub">
+          We sent a six-digit code to <b>{sentTo}</b>. It expires in ten
+          minutes.
+        </p>
+        <div className={`od-codes${wrong ? " od-codes--wrong" : ""}`}>
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <input
               key={i}
@@ -88,17 +104,23 @@ export function SignInForm() {
               onChange={(e) => onDigit(i, e)}
               onKeyDown={(e) => onKey(i, e)}
               onAnimationEnd={() => setWrong(false)}
+              autoFocus={i === 0}
             />
           ))}
         </div>
-        <button type="button" onClick={check} disabled={checking}>
-          {checking ? "Checking…" : "Verify"}
+        <button
+          type="button"
+          className="od-cta"
+          onClick={check}
+          disabled={checking}
+        >
+          {checking ? "Verifying…" : "Sign in"}
         </button>
-        <p className="dh-signcard-note">
+        <p className="od-form-note">
           No email?{" "}
           <button
             type="button"
-            className="dh-linklike"
+            className="od-linklike"
             onClick={() => setSentTo("")}
           >
             Send it again
@@ -109,21 +131,33 @@ export function SignInForm() {
   }
 
   return (
-    <form className="dh-signcard-body" onSubmit={send}>
-      <h2>Sign in</h2>
-      <p>Enter your email and we will send you a six-digit code.</p>
-      <label>
+    <form className="od-form" onSubmit={send}>
+      <h1>Sign in to opendemo</h1>
+      <p className="od-form-sub">
+        Passwordless. Enter your email and we send you a six-digit code.
+      </p>
+      <label className="od-field">
         <span>Email</span>
         <input
           type="email"
           name="email"
-          placeholder="name@studio.co"
+          placeholder="you@studio.com"
           autoComplete="email"
           required
         />
       </label>
-      <button type="submit">Email me a code</button>
-      {sendError && <p className="dh-signcard-note" role="alert">{sendError}</p>}
+      <button type="submit" className="od-cta" disabled={sending}>
+        {sending ? "Sending…" : "Continue with email"}
+      </button>
+      {sendError && (
+        <p className="od-form-error" role="alert">
+          {sendError}
+        </p>
+      )}
+      <p className="od-form-note">
+        <Lock /> New here? Cloud starts with a license key.{" "}
+        <a href="/#pricing">See pricing</a>
+      </p>
     </form>
   );
 }

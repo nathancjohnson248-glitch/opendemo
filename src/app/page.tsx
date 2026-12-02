@@ -74,17 +74,21 @@ export default function Home() {
             <span className="od-dots"><i /><i /><i /></span>
             <b>demo.yoursaas.com</b>
           </div>
-          <DemoPlayer />
+          <video className="od-window-video" src="/brand/product-loop.mp4" autoPlay muted loop playsInline preload="metadata" />
         </div>
       </section>
 
-      <section className="od-section od-video">
+      <section className="od-section">
         <header className="od-head reveal">
-          <h2>Watch it work</h2>
-          <p>Clicking through a real demo, recorded as it happens. No mockups.</p>
+          <h2>Now click it yourself</h2>
+          <p>This is a real capture of supademo.com, replayed by the opendemo player. Same engine your viewers get.</p>
         </header>
-        <div className="od-video-shell reveal">
-          <video src="/brand/product-loop.mp4" autoPlay muted loop playsInline preload="metadata" />
+        <div className="od-window od-window--wide reveal">
+          <div className="od-window-bar">
+            <span className="od-dots"><i /><i /><i /></span>
+            <b>supademo.com, captured live</b>
+          </div>
+          <DemoPlayer />
         </div>
       </section>
 
@@ -138,6 +142,35 @@ export default function Home() {
           <article className="reveal"><h3>Docs and changelogs</h3><p>Show the feature working instead of describing it in paragraphs nobody reads.</p></article>
           <article className="reveal"><h3>Sales outreach</h3><p>A branching demo per persona in the first email. Meetings book themselves.</p></article>
           <article className="reveal"><h3>Onboarding</h3><p>New users walk the real UI with hotspots instead of watching a video they skip.</p></article>
+        </div>
+      </section>
+
+      <section className="od-section od-oss">
+        <div className="od-oss-inner reveal">
+          <header className="od-head">
+            <h2>Open source, the honest kind</h2>
+            <p>Not open-core with the good parts locked away. The editor, the player, publishing, export: all of it, MIT licensed, in one repo you can read end to end.</p>
+          </header>
+          <div className="od-oss-grid">
+            <article><h3>Read the code</h3><p>Every step of capture, playback and export is plain TypeScript you can audit. No black boxes holding your demo data.</p></article>
+            <article><h3>Own the format</h3><p>Demos are version-control-friendly JSON. Diff them in PRs, generate them from scripts, never lose them to a sunset.</p></article>
+            <article><h3>Fix it yourself</h3><p>Something broken? Open an issue or send the PR. You are never in a support queue behind enterprise contracts.</p></article>
+            <article><h3>Leave anytime</h3><p>Cloud export is one click. Your demos self-host identically. Convenience is the product, not lock-in.</p></article>
+          </div>
+          <a className="od-oss-link" href="https://github.com/nathancjohnson248-glitch/opendemo">Browse the repository <Arrow /></a>
+        </div>
+      </section>
+
+      <section className="od-section od-roadmap">
+        <header className="od-head reveal">
+          <h2>Where this is going</h2>
+          <p>Built in public. The roadmap is the repo.</p>
+        </header>
+        <div className="od-road-list">
+          <div className="od-road-row reveal"><b>Now</b><div><h3>Player and capture format</h3><p>Interactive player with hotspots, branching, blur regions. JSON demo format. Markdown and HTML guide export.</p></div><span className="od-road-tag od-road-tag--live">shipped</span></div>
+          <div className="od-road-row reveal"><b>Next</b><div><h3>The editor</h3><p>Browser capture, step reordering, live text editing, AI-assisted PII blur review. Where cloud accounts land first.</p></div><span className="od-road-tag">building</span></div>
+          <div className="od-road-row reveal"><b>Then</b><div><h3>Measure and convert</h3><p>Viewer analytics, drop-off funnels, lead capture forms inside demos, custom domains.</p></div><span className="od-road-tag">planned</span></div>
+          <div className="od-road-row reveal"><b>Later</b><div><h3>The ecosystem</h3><p>Chrome extension for one-click capture, embed SDK, community demo gallery, integrations.</p></div><span className="od-road-tag">planned</span></div>
         </div>
       </section>
 
