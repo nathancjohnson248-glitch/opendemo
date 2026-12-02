@@ -1,6 +1,7 @@
 import { StarCount } from "@/components/marketing/star-count";
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
 import { Logo } from "@/components/marketing/logo";
+import { DemoPlayer } from "@/components/marketing/demo-player";
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -41,7 +42,6 @@ const features = [
   },
 ];
 
-const bars = [35, 55, 42, 70, 62, 88, 74, 95, 60, 80, 68, 90];
 
 export default function Home() {
   return (
@@ -95,42 +95,7 @@ export default function Home() {
                   <span><i /><i /><i /></span>
                   <b>demo.yoursaas.com</b>
                 </div>
-                <div className="dh-screen-body">
-                  <div className="dh-screen-side">
-                    <div className="logo-line" />
-                    <div className="nav-item">Overview</div>
-                    <div className="nav-item active">Analytics</div>
-                    <div className="nav-item">Customers</div>
-                    <div className="nav-item">Reports</div>
-                  </div>
-                  <div className="dh-screen-main">
-                    <div className="dh-screen-title" />
-                    <div className="dh-screen-cards">
-                      {[0, 1, 2].map((i) => (
-                        <div key={i} className="dh-screen-card">
-                          <div className="k" />
-                          <div className="v" />
-                        </div>
-                      ))}
-                    </div>
-                    <div className="dh-screen-chart">
-                      <div className="bars">
-                        {bars.map((h, i) => (
-                          <i key={i} style={{ height: `${h}%` }} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <button className="dh-hotspot" style={{ left: "44%", top: "34%" }} aria-label="hotspot" />
-                  <button className="dh-hotspot" style={{ right: "12%", top: "18%", animationDelay: "0.8s" }} aria-label="hotspot" />
-                  <div className="dh-cursor">
-                    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.2L9 19z" /></svg>
-                  </div>
-                </div>
-                <div className="dh-screen-steps">
-                  <span>Step 2 of 6 · See analytics</span>
-                  <span className="next">Next →</span>
-                </div>
+                <DemoPlayer />
               </div>
             </div>
           </div>

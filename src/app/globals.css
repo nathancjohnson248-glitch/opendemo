@@ -843,3 +843,11 @@ body {
 .dh-codeboxes--wrong input { animation: dh-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 .dh-linklike { background: none; border: 0; padding: 0; color: #2563ff; font: inherit; cursor: pointer; }
 @media (pointer: coarse) { .dh-codeboxes input { height: 52px; font-size: 20px; } }
+
+/* real interactive demo player */
+.dh-hotspot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 0; background: #2563ff; cursor: pointer; box-shadow: 0 0 0 4px rgb(37 99 255 / 0.3), 0 0 20px rgb(37 99 255 / 0.6); animation: dh-pulse 2s infinite; z-index: 3; }
+@keyframes dh-pulse { 0%, 100% { box-shadow: 0 0 0 4px rgb(37 99 255 / 0.3), 0 0 20px rgb(37 99 255 / 0.6); } 50% { box-shadow: 0 0 0 9px rgb(37 99 255 / 0.1), 0 0 28px rgb(37 99 255 / 0.8); } }
+.dh-tip { position: absolute; transform: translate(14px, -6px); background: #fff; color: #171717; font-size: 11px; font-weight: 550; padding: 5px 10px; border-radius: 7px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); white-space: nowrap; pointer-events: none; z-index: 2; }
+.dh-card-value { font-size: 15px; font-weight: 650; color: #e6e8ee; letter-spacing: -0.02em; padding: 0 10px 8px; }
+.dh-screen-steps .next { background: none; border: 0; color: #6ea2ff; font: inherit; font-weight: 550; cursor: pointer; padding: 0; }
+.dh-screen-steps .next:hover { color: #9ec2ff; }
