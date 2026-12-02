@@ -1019,3 +1019,10 @@ body {
 
 .dh-pricing-lifetime { display: block; margin-top: 10px; color: #2563ff; font-size: 12px; text-align: center; text-decoration: none; }
 .dh-pricing-lifetime:hover { text-decoration: underline; }
+
+/* perf: drop heavy noise/turbulence layers and non-essential motion on mobile */
+@media (max-width: 820px) {
+  .dh-grid::after { display: none; }
+  .dh-wave-tide { animation-duration: 11s; }
+  .dh-grid::before { animation: none; }
+}
