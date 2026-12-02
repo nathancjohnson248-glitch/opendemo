@@ -48,7 +48,8 @@ export function receiptEmail(opts: {
     <table width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(23,23,23,0.06),0 2px 6px rgba(23,23,23,0.06);">
     <tr><td>
       <div style="background:linear-gradient(180deg,#2f66f0,#2563ff);padding:30px 24px 0;text-align:center;">
-        <div style="font-size:19px;font-weight:650;color:#ffffff;letter-spacing:-0.02em;">opendemo</div>
+        <img src="https://raw.githubusercontent.com/nathancjohnson248-glitch/opendemo/main/public/brand/logo-128.png" width="44" height="44" alt="opendemo" style="display:block;margin:0 auto;border-radius:11px;" />
+        <div style="margin-top:10px;font-size:19px;font-weight:650;color:#ffffff;letter-spacing:-0.02em;">opendemo</div>
         <div style="margin-top:20px;font-size:46px;font-weight:650;color:#ffffff;letter-spacing:-0.025em;line-height:1;">${opts.amount}</div>
         <div style="margin-top:10px;font-size:13px;color:rgba(255,255,255,0.82);">Paid ${opts.date} &middot; ${opts.plan}</div>
         <div style="height:70px;margin:8px -24px 0;background-image:${DITHER};background-repeat:no-repeat;"></div>
