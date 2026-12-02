@@ -930,3 +930,7 @@ body {
   .dh-grid h1, .dh-grid::before { animation: none; }
   .dh-grid h1 { color: #e6e8ee; background: none; }
 }
+
+/* wave content stagger */
+.dh-wave-content p.reveal { transition-delay: 90ms; }
+.dh-wave-content .row.reveal { transition-delay: 180ms; }

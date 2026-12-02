@@ -201,9 +201,9 @@ export default function Home() {
           <path className="dh-wave-tide" filter="url(#dhw-soft)" fill="url(#dhw-sea)" d="M-200 -60H1480V140C1380 105 1150 90 1040 140C960 180 940 220 860 240C700 285 560 290 420 250C280 210 120 190 -200 230Z" />
         </svg>
         <div className="dh-wave-content">
-          <h1>Stop renting a screenshot player.</h1>
-          <p>Star the repo, self-host today, watch the cloud launch unfold.</p>
-          <div className="row">
+          <h1 className="reveal">Stop renting a screenshot player.</h1>
+          <p className="reveal">Star the repo, self-host today, watch the cloud launch unfold.</p>
+          <div className="row reveal">
             <a className="dh-dbutton" href="https://github.com/nathancjohnson248-glitch/opendemo">
               Self-host free <Arrow />
             </a>
