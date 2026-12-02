@@ -560,3 +560,257 @@ body {
 }
 
 /* bump */
+
+/* rim button (designs.here) */
+.dh-rim-button {
+  --dh-rim-button-colour: #2f66e0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 2.9em;
+  padding: 0 1.15em;
+  border: 1.5px solid transparent;
+  border-radius: 0.8em;
+  background:
+    linear-gradient(in oklab, color-mix(in oklab, var(--dh-rim-button-colour), #fff 18%), color-mix(in oklab, var(--dh-rim-button-colour), #000 24%)) padding-box,
+    linear-gradient(in oklab 160deg, #fff 0%, #b7b9c1 26%, #f7f7f9 48%, #9a9ca5 72%, #e3e4e8 100%) border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 rgb(0 0 0 / 0.18),
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 0.7em 1.5em -0.7em color-mix(in srgb, var(--dh-rim-button-colour) 70%, #000);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.875em;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), filter 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dh-rim-button svg { width: 1em; height: 1em; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.dh-rim-button--white {
+  background:
+    linear-gradient(#fff, #f6f6f7) padding-box,
+    linear-gradient(in oklab 160deg, #fff 0%, #b7b9c1 26%, #f7f7f9 48%, #9a9ca5 72%, #e3e4e8 100%) border-box;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.04),
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 0.7em 1.5em -0.7em rgb(4 12 48 / 0.5);
+  color: #151515;
+  font-weight: 500;
+}
+.dh-rim-button:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .dh-rim-button:hover { filter: brightness(1.07); }
+  .dh-rim-button--white:hover { filter: brightness(0.98); }
+  .dh-rim-button:hover svg { transform: translateX(2px); }
+}
+
+/* dither button (designs.here) */
+@property --dh-dbutton-from { syntax: "<percentage>"; inherits: true; initial-value: 58%; }
+.dh-dbutton {
+  --dh-dbutton-colour: #2563ff;
+  --dh-dbutton-dots: color-mix(in oklab, var(--dh-dbutton-colour) 62%, #000);
+  --dh-dbutton-from: 58%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.6em;
+  padding: 0 1em 0 1.15em;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.65em;
+  background: var(--dh-dbutton-colour);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--dh-dbutton-dots) 55%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.2);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    --dh-dbutton-from 700ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dh-dbutton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--dh-dbutton-dots);
+  mask-image: radial-gradient(circle, #000 0.085em, transparent 0.11em), linear-gradient(90deg, transparent var(--dh-dbutton-from), #000 calc(var(--dh-dbutton-from) + 55%));
+  mask-size: 0.3em 0.3em, auto;
+  mask-composite: intersect;
+}
+.dh-dbutton svg { transition: transform 350ms cubic-bezier(0.23, 1, 0.32, 1); }
+.dh-dbutton:active { transform: scale(0.97); }
+.dh-dbutton[data-quiet] {
+  --dh-dbutton-dots: color-mix(in srgb, var(--dh-dbutton-colour) 34%, transparent);
+  background: #fff;
+  box-shadow: 0 0 0 0.5px #d6d6d2, 0 1px 2px rgb(0 0 0 / 0.12);
+  color: #171717;
+}
+@media (hover: hover) {
+  .dh-dbutton:hover { --dh-dbutton-from: 8%; }
+  .dh-dbutton:hover svg { transform: translateX(0.2em); }
+}
+
+/* segmented control (designs.here) */
+.dh-seg {
+  position: relative;
+  display: inline-flex;
+  padding: 0.22em;
+  border-radius: 0.75em;
+  background: #ededeb;
+  font-size: 1em;
+}
+.dh-seg button {
+  position: relative;
+  z-index: 1;
+  height: 2em;
+  padding: 0 0.9em;
+  border: 0;
+  border-radius: 0.52em;
+  background: transparent;
+  color: #5c5c5c;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dh-seg button[aria-checked="true"] { color: #171717; }
+.dh-seg::before,
+.dh-seg:not([data-ready]) button[aria-checked="true"] {
+  background: #fff;
+  box-shadow: 0 0 0 0.5px #d6d6d2, 0 1px 2px rgb(0 0 0 / 0.12);
+}
+.dh-seg[data-ready]::before {
+  content: "";
+  position: absolute;
+  top: 0.22em;
+  bottom: 0.22em;
+  left: 0;
+  width: var(--dh-seg-width);
+  border-radius: 0.52em;
+  transform: translateX(var(--dh-seg-left));
+  transition:
+    transform 380ms cubic-bezier(0.3, 1.25, 0.4, 1),
+    width 380ms cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+.dh-seg[data-still]::before { transition: none; }
+
+/* sign-in card (designs.here) */
+.dh-signcard {
+  display: grid;
+  grid-template-columns: minmax(0, 340px);
+  justify-content: center;
+  padding: 56px 20px;
+  background: #fff;
+  color: #171717;
+  font-size: 13px;
+  line-height: 20px;
+}
+.dh-signcard-card {
+  --accent: #2563ff;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #171717 9%, transparent),
+    0 1px 2px color-mix(in srgb, #171717 10%, transparent);
+}
+.dh-signcard-top {
+  height: 84px;
+  padding: 18px 20px;
+  background: linear-gradient(color-mix(in srgb, var(--accent) 82%, #000), var(--accent));
+  color: #fff;
+  display: flex;
+  align-items: flex-start;
+  mask-image: linear-gradient(#000 46%, transparent), radial-gradient(circle, #000 1.3px, transparent 1.6px);
+  mask-size: auto, 5px 5px;
+}
+.dh-signcard-body { display: grid; padding: 0 20px 20px; }
+.dh-signcard h2 { margin: 0; font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -0.02em; }
+.dh-signcard p { margin: 2px 0 0; color: #5c5c5c; }
+.dh-signcard label { display: grid; gap: 5px; margin: 18px 0 12px; }
+.dh-signcard label span { color: #5c5c5c; font-size: 11px; line-height: 16px; }
+.dh-signcard input {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #ededeb;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  transition: box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dh-signcard input::placeholder { color: #8a8a8a; }
+.dh-signcard input:focus-visible { box-shadow: 0 0 0 2px #8a8a8a; }
+.dh-signcard button {
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(color-mix(in srgb, var(--accent) 84%, #fff), var(--accent));
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 0 0 1px color-mix(in srgb, var(--accent) 78%, #000),
+    0 1px 2px color-mix(in srgb, #171717 22%, transparent);
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dh-signcard button:active { transform: scale(0.98); }
+.dh-signcard .dh-signcard-note { margin-top: 10px; text-align: center; }
+.dh-signcard-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: #8a8a8a;
+  font-size: 11px;
+}
+.dh-signcard-divider::before, .dh-signcard-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e4e4e0;
+}
+.dh-signcard-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, #171717 12%, transparent), 0 1px 2px rgb(0 0 0 / 0.08);
+  color: #171717;
+  font-weight: 500;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dh-signcard-google:active { transform: scale(0.98); }
+@media (pointer: coarse) {
+  .dh-signcard input, .dh-signcard button, .dh-signcard-google { height: 44px; }
+  .dh-signcard input { font-size: 16px; }
+}
+
+/* sign-in page */
+.dh-signin-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; background: #fff; }
+.dh-signin-brand { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-weight: 600; letter-spacing: -0.02em; color: #171717; text-decoration: none; }
+.dh-signin-foot { color: #5c5c5c; font-size: 13px; padding-bottom: 40px; }
+.dh-signin-foot a { color: #2563ff; }
