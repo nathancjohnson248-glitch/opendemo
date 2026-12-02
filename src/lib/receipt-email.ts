@@ -6,19 +6,20 @@
 // Pure CSS radial gradients so it survives Gmail (no data URIs).
 function ditherRows(): string {
   const rows: string[] = [];
-  const dotsPerRow = [34, 30, 26, 20, 14, 8, 4, 2];
+  // dense band at the banner edge thinning downward, like the dh original
+  const dotsPerRow = [46, 44, 42, 38, 34, 30, 24, 18, 12, 7, 3, 1];
   let seed = 7;
   const rand = () => {
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
   };
   dotsPerRow.forEach((count, rowIdx) => {
-    const y = 6 + rowIdx * 7;
+    const y = 3 + rowIdx * 5.5;
     for (let i = 0; i < count; i++) {
       const x = Math.round(rand() * 96) + 2;
-      const r = rowIdx < 3 ? 1.7 : 1.3;
+      const r = rowIdx < 6 ? 1.5 : 1.2;
       rows.push(
-        `radial-gradient(circle at ${x}% ${y}px, rgba(255,255,255,${Math.max(0.25, 0.85 - rowIdx * 0.09)}) ${r}px, transparent ${r + 0.3}px)`
+        `radial-gradient(circle at ${x}% ${y}px, rgba(255,255,255,${Math.max(0.3, 0.9 - rowIdx * 0.06)}) ${r}px, transparent ${r + 0.3}px)`
       );
     }
   });
@@ -50,7 +51,7 @@ export function receiptEmail(opts: {
         <div style="font-size:19px;font-weight:650;color:#ffffff;letter-spacing:-0.02em;">opendemo</div>
         <div style="margin-top:20px;font-size:46px;font-weight:650;color:#ffffff;letter-spacing:-0.025em;line-height:1;">${opts.amount}</div>
         <div style="margin-top:10px;font-size:13px;color:rgba(255,255,255,0.82);">Paid ${opts.date} &middot; ${opts.plan}</div>
-        <div style="height:64px;margin:8px -24px 0;background-image:${DITHER};background-repeat:no-repeat;"></div>
+        <div style="height:70px;margin:8px -24px 0;background-image:${DITHER};background-repeat:no-repeat;"></div>
       </div>
       <table width="100%" cellpadding="0" cellspacing="0" style="padding:16px 0 4px;border-collapse:collapse;">
         <tr><td colspan="2" style="padding:8px 26px 12px;font-size:11px;letter-spacing:0.07em;color:#8a8a8a;">RECEIPT ${opts.receiptNo}</td></tr>
