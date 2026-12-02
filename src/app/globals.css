@@ -535,3 +535,26 @@ body {
 .dh-footer .flinks > div { display: flex; flex-direction: column; gap: 9px; }
 .dh-footer .flinks b { color: var(--dh-fg); font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 3px; }
 @media (max-width: 720px) { .dh-footer .flinks { gap: 32px; } }
+
+/* giant footer wordmark */
+.dh-footer-word {
+  max-width: 960px;
+  margin: 26px auto 0;
+  overflow: hidden;
+  user-select: none;
+}
+.dh-footer-word span {
+  display: block;
+  font-size: clamp(72px, 15.5vw, 148px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  text-align: center;
+  background: linear-gradient(180deg, #171717 30%, rgb(23 23 23 / 0.28) 78%, rgb(23 23 23 / 0.06));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  mask-image: linear-gradient(#000 55%, transparent 96%);
+}
+
+/* bump */

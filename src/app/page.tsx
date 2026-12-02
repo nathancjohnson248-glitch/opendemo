@@ -1,5 +1,6 @@
 import { StarCount } from "@/components/marketing/star-count";
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
+import { Logo } from "@/components/marketing/logo";
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -52,7 +53,7 @@ export default function Home() {
         <div className="dh-grid-inner">
           <header className="dh-grid-nav">
             <a href="/" className="dh-grid-brand">
-              <span className="dh-grid-mark">od</span>
+              <Logo />
               opendemo
             </a>
             <nav>
@@ -217,7 +218,7 @@ export default function Home() {
             <pattern id="dhw-dots" width="7" height="7" patternUnits="userSpaceOnUse">
               <circle cx="3.5" cy="3.5" r="1.1" fill="#fff" />
             </pattern>
-            <filter id="dhw-dither" x="-10%" y="-20%" width="120%" height="160%" color-interpolation-filters="sRGB">
+            <filter id="dhw-dither" x="-10%" y="-20%" width="120%" height="160%" colorInterpolationFilters="sRGB">
               <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
               <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.6 0.6 0.6 0 0" result="noiseA" />
               <feComposite in="SourceGraphic" in2="noiseA" operator="in" />
@@ -249,12 +250,12 @@ export default function Home() {
         <div className="wrap">
           <div className="fcol">
             <a href="/" className="fbrand">
-              <span className="dh-grid-mark">od</span>
+              <Logo size={22} />
               opendemo
             </a>
             <p>The open-source interactive demo platform. Hotspots, chapters, branching, embeds. MIT licensed, self-hosted forever.</p>
             <div className="socials">
-              <a href="https://x.com/nqlanixx" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <a href="https://x.com/nathanjhsn" target="_blank" rel="noopener noreferrer" aria-label="X">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
               </a>
               <a href="https://github.com/nathancjohnson248-glitch/opendemo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -280,6 +281,9 @@ export default function Home() {
         <div className="wrap base">
           <span>opendemo is open source, MIT licensed</span>
           <span>Self-hosted forever. Cloud soon.</span>
+        </div>
+        <div className="dh-footer-word" aria-hidden>
+          <span>opendemo</span>
         </div>
       </footer>
     </main>
