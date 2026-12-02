@@ -960,3 +960,59 @@ body {
 .dh-grid-actions .dh-grid-ghost { background: rgb(255 255 255 / 0.08); color: #fff; box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.3); backdrop-filter: blur(10px); }
 .dh-grid-actions .dh-grid-button:active, .dh-grid-actions .dh-grid-ghost:active { transform: scale(0.97); }
 .dh-grid-actions .dh-grid-button svg { width: 14px; height: 14px; }
+
+/* ============ light hero rebuild (straye-style) ============ */
+.dh-grid {
+  background: #f4f6fb;
+  background-image: radial-gradient(120% 90% at 50% 0%, #dde7fb 0%, #eef3fc 42%, #f7f9fd 70%);
+}
+.dh-grid::before { background: none; }
+.dh-grid::after { opacity: 0.5; }
+.dh-grid-inner::before, .dh-grid-inner::after { background: rgb(23 23 23 / 0.07); }
+.dh-grid-nav::after, .dh-grid-hero::after, .dh-grid-quote::after, .dh-grid-stage::before, .dh-grid-stage::after { background: rgb(23 23 23 / 0.07); }
+.dh-grid-nav { color: #171717; }
+.dh-grid-brand { color: #171717; }
+.dh-grid-nav nav a { color: #45474d; }
+.dh-grid h1 { color: #101114; background: none; animation: none; font-weight: 550; }
+.dh-grid-tag { background: #fff; color: #45474d; box-shadow: 0 0 0 0.5px rgb(23 23 23 / 0.1), 0 1px 2px rgb(23 23 23 / 0.05); backdrop-filter: none; }
+.dh-grid-tag::before { background: #2563ff; }
+.dh-grid-hero > p { color: #5c5f66; }
+
+/* pill CTAs like straye: blue depth pill + white pill */
+.dh-grid-actions .dh-grid-button {
+  height: 52px; padding: 0 30px; border-radius: 999px; font-size: 16px;
+  background: linear-gradient(180deg, #3a76f5, #2563ff);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 0 0 1px #1d4fd8, 0 2px 4px rgb(37 99 255 / 0.4), 0 14px 30px -10px rgb(37 99 255 / 0.5);
+}
+.dh-grid-actions .dh-grid-ghost {
+  height: 52px; padding: 0 26px; border-radius: 999px; font-size: 16px;
+  background: #fff; color: #171717; backdrop-filter: none;
+  box-shadow: 0 0 0 0.5px rgb(23 23 23 / 0.12), 0 1px 2px rgb(23 23 23 / 0.06), 0 8px 20px -8px rgb(23 23 23 / 0.12);
+}
+.dh-grid-actions .dh-stars--light {
+  background: #fff; color: #171717; border-radius: 999px;
+  box-shadow: 0 0 0 0.5px rgb(23 23 23 / 0.12), 0 1px 2px rgb(23 23 23 / 0.06);
+}
+
+/* nav self-host pill */
+.dh-grid-nav .dh-grid-button--small {
+  all: unset; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px;
+  border-radius: 999px; background: #171717; color: #fff; font-size: 13px; font-weight: 500;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); cursor: pointer; transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dh-grid-nav .dh-grid-button--small:active { transform: scale(0.97); }
+.dh-grid-nav .dh-grid-button--small svg { width: 13px; height: 13px; }
+.dh-grid-nav .dh-stars { color: #171717; box-shadow: 0 0 0 0.5px rgb(23 23 23 / 0.12); background: #fff; }
+
+/* demo window card on light */
+.dh-grid-window { box-shadow: 0 0 0 0.5px rgb(23 23 23 / 0.08), 0 2px 6px rgb(23 23 23 / 0.05), 0 30px 60px -20px rgb(37 99 255 / 0.18); }
+.dh-grid-quote figcaption { color: #6b6e75; }
+.dh-grid-quote blockquote { color: #2a2d33; }
+.dh-grid-quote p { color: #8a8d94; }
+@media (max-width: 820px) {
+  .dh-grid h1 { font-size: 46px; line-height: 46px; letter-spacing: -0.052em; }
+  .dh-grid-actions { flex-direction: column; align-items: stretch; }
+  .dh-grid-actions .dh-grid-button, .dh-grid-actions .dh-grid-ghost { justify-content: center; }
+  .dh-grid-actions .dh-stars--light { align-self: center; }
+}
