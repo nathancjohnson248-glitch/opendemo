@@ -905,3 +905,28 @@ body {
   .dh-sidenav a, .dh-sidenav[data-ready]::before { height: 44px; }
   .dh-sidenav { font-size: 15px; }
 }
+
+/* hero life */
+.dh-screen-chart .bars i { transition: height 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+.dh-grid h1 { position: relative; }
+@keyframes dh-sheen {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.dh-grid h1 {
+  background: linear-gradient(100deg, #e6e8ee 30%, #fff 46%, #e6e8ee 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: dh-sheen 7s ease-in-out infinite;
+}
+@keyframes dh-glow-drift {
+  0%, 100% { opacity: 0.9; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(2.5%); }
+}
+.dh-grid::before { animation: dh-glow-drift 12s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dh-grid h1, .dh-grid::before { animation: none; }
+  .dh-grid h1 { color: #e6e8ee; background: none; }
+}
