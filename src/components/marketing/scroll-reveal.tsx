@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 export function ScrollReveal() {
   useEffect(() => {
+    document.documentElement.classList.add("dh-js");
     const els = document.querySelectorAll<HTMLElement>(".reveal");
     const io = new IntersectionObserver(
       (entries) => {
@@ -17,7 +18,8 @@ export function ScrollReveal() {
       { threshold: 0.15 }
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const safety = setTimeout(() => els.forEach((el) => el.classList.add("in")), 2500);
+    return () => { io.disconnect(); clearTimeout(safety); };
   }, []);
 
   return null;

@@ -51,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#171717]">
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("dh-js")' }} />
         {children}
       </body>
     </html>
