@@ -127,6 +127,78 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ============ how it works ============ */}
+      <section className="dh-how">
+        <header className="dh-how-head reveal">
+          <h2>Three steps to a live demo</h2>
+        </header>
+        <div className="dh-how-steps">
+          <article className="reveal">
+            <b>1</b>
+            <h3>Record</h3>
+            <p>Click through your product once. Every screen becomes a step, every click a hotspot.</p>
+          </article>
+          <article className="reveal">
+            <b>2</b>
+            <h3>Edit</h3>
+            <p>Blur private data, fix typos live, reorder steps, add branching paths for different buyers.</p>
+          </article>
+          <article className="reveal">
+            <b>3</b>
+            <h3>Ship</h3>
+            <p>One script tag on your landing page, a link in your docs, an iframe in Notion. Done.</p>
+          </article>
+        </div>
+      </section>
+
+      {/* ============ comparison ============ */}
+      <section className="dh-compare">
+        <header className="reveal">
+          <h2>The honest math</h2>
+          <p>What a screenshot player actually costs you.</p>
+        </header>
+        <div className="dh-compare-table reveal">
+          <div className="dh-compare-row dh-compare-row--head">
+            <span />
+            <span>opendemo</span>
+            <span>Arcade</span>
+            <span>Supademo</span>
+          </div>
+          <div className="dh-compare-row"><span>Price, monthly</span><b>$0 / $12 cloud</b><span>$32+</span><span>$38+</span></div>
+          <div className="dh-compare-row"><span>Source code</span><b>MIT, all of it</b><span>closed</span><span>closed</span></div>
+          <div className="dh-compare-row"><span>Self-hostable</span><b>yes, forever</b><span>no</span><span>no</span></div>
+          <div className="dh-compare-row"><span>Your viewer data</span><b>stays with you</b><span>their cloud</span><span>their cloud</span></div>
+          <div className="dh-compare-row"><span>Guide export</span><b>markdown + HTML</b><span>paid add-on</span><span>paid tier</span></div>
+        </div>
+      </section>
+
+      {/* ============ use cases ============ */}
+      <section className="dh-uses">
+        <header className="reveal">
+          <h2>Where a demo does the talking</h2>
+        </header>
+        <div className="dh-uses-grid">
+          <article className="reveal"><h3>Landing pages</h3><p>The product tour starts before signup, not after. Conversion does the rest.</p></article>
+          <article className="reveal"><h3>Docs and changelogs</h3><p>Show the feature working instead of describing it in paragraphs nobody reads.</p></article>
+          <article className="reveal"><h3>Sales outreach</h3><p>A branching demo per persona in the first email. Meetings book themselves.</p></article>
+          <article className="reveal"><h3>Onboarding</h3><p>New users walk the real UI with hotspots instead of watching a video they skip.</p></article>
+        </div>
+      </section>
+
+      {/* ============ faq ============ */}
+      <section className="dh-faq">
+        <header className="reveal">
+          <h2>Questions people actually ask</h2>
+        </header>
+        <div className="dh-faq-list">
+          <details className="reveal"><summary>Is the self-hosted version really the whole product?</summary><p>Yes. Editor, player, publishing, embeds, export. MIT licensed. Cloud adds hosting, analytics pipeline and lead capture infrastructure, nothing gated in the editor itself.</p></details>
+          <details className="reveal"><summary>What does cloud actually add?</summary><p>Zero infra: no Docker, permanent links, viewer analytics with drop-off funnels, lead capture forms, custom domains and no branding. Pure convenience.</p></details>
+          <details className="reveal"><summary>Can I cancel cloud and keep my demos?</summary><p>Yes. Export everything, self-host the same code, keep the same demo files. No ransom.</p></details>
+          <details className="reveal"><summary>How is this different from a video?</summary><p>Viewers click the real UI at their own pace. Videos get skipped; interactive demos convert at multiples of video.</p></details>
+          <details className="reveal"><summary>What if I find a bug?</summary><p>It is open source. Open an issue, or fix it and PR. Either way you are never waiting on a support queue.</p></details>
+        </div>
+      </section>
+
       {/* ============ pricing ============ */}
       <section className="dh-pricing" id="pricing">
         <header className="dh-pricing-head reveal">
