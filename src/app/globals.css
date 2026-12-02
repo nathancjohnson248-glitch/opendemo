@@ -1016,3 +1016,6 @@ body {
   .dh-grid-actions .dh-grid-button, .dh-grid-actions .dh-grid-ghost { justify-content: center; }
   .dh-grid-actions .dh-stars--light { align-self: center; }
 }
+
+.dh-pricing-lifetime { display: block; margin-top: 10px; color: #2563ff; font-size: 12px; text-align: center; text-decoration: none; }
+.dh-pricing-lifetime:hover { text-decoration: underline; }

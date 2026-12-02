@@ -154,7 +154,6 @@ export default function Home() {
           </article>
           <article className="reveal">
             <div className="dh-pricing-art dh-pricing-art--grid" aria-hidden="true" />
-            <span className="dh-pricing-flag">Soon</span>
             <div className="dh-pricing-body">
               <div className="dh-pricing-title">
                 <h3>Cloud</h3>
@@ -168,7 +167,8 @@ export default function Home() {
                 <li>Lead capture forms inside demos</li>
                 <li>Custom domains, no branding</li>
               </ul>
-              <a className="dh-pricing-cta dh-pricing-primary" href="https://github.com/nathancjohnson248-glitch/opendemo">Star to follow the launch</a>
+              <a className="dh-pricing-cta dh-pricing-primary" href="https://nathanbuilds.lemonsqueezy.com/checkout/buy/c213bfb9-f992-44f8-a31c-da0f3d2075c9">Start monthly</a>
+              <a className="dh-pricing-lifetime" href="https://nathanbuilds.lemonsqueezy.com/checkout/buy/dc20c505-cd64-4713-b677-f0017aed0de6">or $79 once, lifetime launch deal</a>
             </div>
           </article>
         </div>
