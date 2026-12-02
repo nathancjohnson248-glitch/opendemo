@@ -78,6 +78,16 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="od-section od-video">
+        <header className="od-head reveal">
+          <h2>Watch it work</h2>
+          <p>Clicking through a real demo, recorded as it happens. No mockups.</p>
+        </header>
+        <div className="od-video-shell reveal">
+          <video src="/brand/product-loop.mp4" autoPlay muted loop playsInline preload="metadata" />
+        </div>
+      </section>
+
       <section className="od-section" id="features">
         <header className="od-head reveal">
           <h2>Everything a great demo needs</h2>

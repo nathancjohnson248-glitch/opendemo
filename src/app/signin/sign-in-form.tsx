@@ -8,13 +8,20 @@ export function SignInForm() {
   const [wrong, setWrong] = useState(false);
   const boxes = useRef<(HTMLInputElement | null)[]>([]);
 
-  function send(event: React.FormEvent<HTMLFormElement>) {
+  const [sendError, setSendError] = useState("");
+
+  async function send(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const email = (
       event.currentTarget.elements.namedItem("email") as HTMLInputElement
     ).value.trim();
-    // OTP send endpoint arrives with the cloud backend; UI is ready now.
-    setSentTo(email);
+    const res = await fetch("/api/otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (res.ok) setSentTo(email);
+    else setSendError("Could not send the code. Try again.");
   }
 
   function onDigit(i: number, e: React.ChangeEvent<HTMLInputElement>) {
@@ -40,20 +47,26 @@ export function SignInForm() {
     }
   }
 
-  function check() {
+  async function check() {
     const code = boxes.current.map((b) => b?.value || "").join("");
     if (code.length !== 6) return;
     setChecking(true);
     setWrong(false);
-    // verification endpoint arrives with the cloud backend
-    setTimeout(() => {
-      setChecking(false);
-      setWrong(true);
-      boxes.current.forEach((b) => {
-        if (b) b.value = "";
-      });
-      boxes.current[0]?.focus();
-    }, 900);
+    const res = await fetch("/api/otp", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: sentTo, code }),
+    });
+    setChecking(false);
+    if (res.ok) {
+      window.location.href = "/";
+      return;
+    }
+    setWrong(true);
+    boxes.current.forEach((b) => {
+      if (b) b.value = "";
+    });
+    boxes.current[0]?.focus();
   }
 
   if (sentTo) {
@@ -110,6 +123,7 @@ export function SignInForm() {
         />
       </label>
       <button type="submit">Email me a code</button>
+      {sendError && <p className="dh-signcard-note" role="alert">{sendError}</p>}
     </form>
   );
 }
