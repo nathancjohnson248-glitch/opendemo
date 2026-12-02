@@ -10,23 +10,24 @@ export const metadata: Metadata = {
 
 export default function SignInPage() {
   return (
-    <main className="dh-signin-page">
-      <a href="/" className="dh-signin-brand">
-        <Logo size={20} />
-        opendemo
-      </a>
-      <section className="dh-signcard">
-        <div className="dh-signcard-card">
-          <div className="dh-signcard-top">
-            <Logo size={22} />
-          </div>
-          <SignInForm />
+    <main className="od-auth">
+      <span className="od-auth-brand">opendemo</span>
+      <section className="od-auth-card">
+        <div className="od-auth-top">
+          <Logo size={26} />
         </div>
+        <h1>Sign in to opendemo</h1>
+        <p className="od-auth-sub">Enter your email and we send you a six-digit code.</p>
+        <SignInForm />
+        <p className="od-auth-switch">
+          New here? Cloud access comes with a license key.{" "}
+          <a href="/#pricing">See pricing</a>
+        </p>
       </section>
-      <p className="dh-signin-foot">
-        New here? Cloud access comes with a license key.{" "}
-        <a href="/#pricing">See pricing</a>
-      </p>
+      <nav className="od-auth-foot">
+        <a href="/">opendemo.site</a>
+        <a href="https://github.com/nathancjohnson248-glitch/opendemo">GitHub</a>
+      </nav>
     </main>
   );
 }

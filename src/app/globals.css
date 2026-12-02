@@ -1277,3 +1277,31 @@ body {
   .od-footer-inner { grid-template-columns: 1fr; gap: 24px; }
   .od-footer-word { font-size: 96px; }
 }
+
+/* od-auth: straye-grade dark signin */
+.od-auth { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 34px 20px 26px; background: #0b0d12; color: #e6e8ee; }
+.od-auth-brand { font-size: 14px; font-weight: 500; color: #6b6e75; letter-spacing: -0.01em; }
+.od-auth-card { width: min(400px, 100%); align-self: center; padding: 34px 26px 24px; border-radius: 18px; background: #11141b; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 60px -20px rgb(0 0 0 / 0.6); }
+.od-auth-top { display: grid; justify-items: center; padding-bottom: 18px; }
+.od-auth h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; color: #f2f4f8; text-align: center; }
+.od-auth-sub { margin: 10px 0 0; font-size: 14px; line-height: 21px; color: #8a8d94; text-align: center; }
+.od-auth .dh-signcard-body { padding: 22px 0 0; display: grid; }
+.od-auth .dh-signcard-body h2 { display: none; }
+.od-auth .dh-signcard-body > p { display: none; }
+.od-auth label { display: grid; gap: 6px; margin: 0 0 14px; }
+.od-auth label span { font-size: 12px; color: #8a8d94; }
+.od-auth input[type="email"] { height: 46px; padding: 0 14px; border: 0; border-radius: 10px; background: #1a1e26; color: #f2f4f8; font-size: 15px; outline: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); transition: box-shadow 150ms; }
+.od-auth input[type="email"]::placeholder { color: #565a62; }
+.od-auth input[type="email"]:focus-visible { box-shadow: inset 0 0 0 1px #2563ff; }
+.od-auth .dh-signcard-body button[type="submit"], .od-auth .dh-signcard-body button[type="button"]:not(.dh-linklike) { height: 48px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #3a76f5, #2563ff); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 0 0 1px #1d4fd8, 0 2px 6px rgb(37 99 255 / 0.4), 0 12px 28px -8px rgb(37 99 255 / 0.5); transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+.od-auth .dh-signcard-body button:active { transform: scale(0.98); }
+.od-auth .dh-signcard-note { color: #6b6e75; font-size: 12.5px; text-align: center; margin: 14px 0 0; }
+.od-auth .dh-linklike { background: none; border: 0; color: #4f8dff; font: inherit; cursor: pointer; padding: 0; }
+.od-auth-switch { margin: 20px 0 0; padding-top: 16px; border-top: 0.5px solid rgb(255 255 255 / 0.07); font-size: 12.5px; color: #6b6e75; text-align: center; }
+.od-auth-switch a { color: #4f8dff; text-decoration: none; }
+.od-auth-foot { display: flex; gap: 22px; }
+.od-auth-foot a { color: #565a62; font-size: 12.5px; text-decoration: none; }
+.od-auth-foot a:hover { color: #8a8d94; }
+.od-auth .dh-codeboxes { display: flex; gap: 8px; justify-content: center; margin: 4px 0 18px; }
+.od-auth .dh-codeboxes input { width: 46px; height: 54px; text-align: center; border: 0; border-radius: 10px; background: #1a1e26; color: #f2f4f8; font-size: 20px; font-weight: 600; outline: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.od-auth .dh-codeboxes input:focus-visible { box-shadow: inset 0 0 0 1px #2563ff; }

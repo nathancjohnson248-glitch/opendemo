@@ -26,21 +26,38 @@ opendemo is the same product, built in the open:
 
 ## Features
 
-### Capture and edit
-- **Hotspots that guide** — pulsing, click-to-advance hotspots walk viewers through the product step by step
-- **Chapters and branching** — viewers jump to what they care about; different paths for different buyers in one demo
-- **Blur anything private** — mask emails, names and numbers in one click, before anyone ever sees the demo
-- **Live text editing** — fix a typo or a price in the captured UI without re-recording
+### Capture
+- **Click-through recording** — click your product once; every screen becomes a step, every click a hotspot
+- **DOM snapshots, not screenshots** — real HTML captures that stay sharp at any zoom and support live text editing
+- **Automatic dead-click cleanup** — misclicks and typos during recording are detected and removed
+- **Mobile and desktop viewports** — capture both, serve the right one per device
 
-### Share and measure
-- **Embed anywhere** — one script tag or iframe; works on any landing page, docs site or Notion page
-- **Viewer analytics** — see who watched, where they dropped off, which chapter they skipped
-- **Lead capture** — collect emails at the exact moment of peak interest, inside the demo
-- **Export to guides** — every demo doubles as a step-by-step help article (Markdown or HTML)
+### Edit
+- **Live text editing** — fix a typo or a price inside the captured UI without re-recording
+- **Blur anything private** — mask emails, names and numbers in one click before anyone sees the demo
+- **AI auto-blur** — PII (emails, card numbers, names) detected in frames and pre-masked for review
+- **Step reordering** — drag the timeline, no re-recording
+- **Branching paths** — one demo, different routes per buyer persona
+- **Chapters** — long demos get a jump menu; viewers land on what they care about
 
-### Run it your way
-- **Self-hosted forever** — the full editor and player, MIT-licensed, zero cost
-- **opendemo cloud** — sign up, hit record, never touch Docker ($12/mo or lifetime launch deal)
+### Share
+- **Embed anywhere** — one script tag or iframe; landing pages, docs, Notion, anywhere HTML lives
+- **Permanent links** — demos stay live at stable URLs forever
+- **Custom domains** — serve demos from demo.yourbrand.com
+- **Guide export** — every demo doubles as a step-by-step help article in Markdown or HTML
+- **Open-graph previews** — links unfurl with the demo's first frame
+
+### Measure
+- **Viewer analytics** — who watched, how far, where they dropped
+- **Drop-off funnels** — per-step conversion across the whole demo
+- **Lead capture** — email forms inside demos at the exact moment of peak interest
+- **Chapter skip tracking** — learn which parts of your story nobody reads
+
+### Platform
+- **MIT licensed, self-hosted forever** — the full editor and player, zero cost, your infra
+- **Version control friendly** — demos are plain JSON; diffable, reviewable, scriptable
+- **No vendor lock-in** — export everything, cancel cloud, keep the same files
+- **Cloud option** — same code, hosted: zero Docker, analytics pipeline, custom domains, no branding
 
 ## Quickstart
 
