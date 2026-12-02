@@ -74,7 +74,7 @@ export default function Home() {
             <span className="od-dots"><i /><i /><i /></span>
             <b>demo.yoursaas.com</b>
           </div>
-          <video className="od-window-video" src="/brand/product-loop.mp4" autoPlay muted loop playsInline preload="metadata" />
+          <video className="od-window-video" src="/brand/product-loop.mp4" poster="/brand/product-poster.jpg" autoPlay muted loop playsInline />
         </div>
       </section>
 

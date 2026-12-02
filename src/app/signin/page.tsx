@@ -16,13 +16,7 @@ export default function SignInPage() {
         <div className="od-auth-top">
           <Logo size={26} />
         </div>
-        <h1>Sign in to opendemo</h1>
-        <p className="od-auth-sub">Enter your email and we send you a six-digit code.</p>
         <SignInForm />
-        <p className="od-auth-switch">
-          New here? Cloud access comes with a license key.{" "}
-          <a href="/#pricing">See pricing</a>
-        </p>
       </section>
       <nav className="od-auth-foot">
         <a href="/">opendemo.site</a>
