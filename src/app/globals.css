@@ -1157,3 +1157,12 @@ body {
 @media (max-width: 820px) {
   .dh-demo-tip { width: min(280px, 84%); }
 }
+
+/* global perf: kill the expensive layers everywhere, not just mobile */
+.dh-grid::after { display: none; }
+.dh-grid::before { animation: none; }
+.dh-grid h1 { animation: none; background: none; }
+.dh-wave-tide { animation-duration: 12s; }
+.dh-pulse { animation: none; }
+.dh-hotspot { box-shadow: 0 0 0 3px rgb(37 99 255 / 0.35), 0 0 14px rgb(37 99 255 / 0.5); }
+.dh-grid-tag, .dh-grid-actions .dh-grid-ghost { backdrop-filter: none; }
